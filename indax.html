@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bengali Friendly Face Companion</title>
+  <style>
+    :root {
+      --bg: #141d29;
+      --face-bg: #223042;
+      --accent: #6096ba;
+      --eye-bg: #cbd5e1;
+      --pupil: #182230;
+      --cheek: rgba(147, 197, 253, 0.22);
+      --text: #cbd5e1;
+      --muted: #7c8fa6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .face-card {
+      width: 240px;
+      height: 240px;
+      background: var(--face-bg);
+      border-radius: 50%;
+      border: 1px solid rgba(148, 184, 224, 0.12);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      will-change: transform;
+      animation: gentleBob 4.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -4px, 0); }
+    }
+
+    .brows {
+      display: flex;
+      gap: 64px;
+      margin-bottom: 6px;
+    }
+
+    .brow {
+      width: 28px;
+      height: 5px;
+      background: #647b96;
+      border-radius: 99px;
+      transition: transform 0.2s ease;
+    }
+
+    .listening .brow:first-child { transform: translateY(-3px) rotate(-5deg); }
+    .listening .brow:last-child { transform: translateY(-3px) rotate(5deg); }
+    .talking .brow { transform: translateY(-2px); }
+
+    .eyes {
+      display: flex;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eye {
+      width: 44px;
+      height: 48px;
+      background: var(--eye-bg);
+      border: 2px solid #475b75;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      will-change: transform;
+      animation: softBlink 3.2s infinite;
+    }
+
+    .pupil {
+      width: 20px;
+      height: 20px;
+      background: var(--pupil);
+      border-radius: 50%;
+      position: relative;
+      will-change: transform;
+      transition: transform 0.1s linear;
+    }
+
+    .pupil::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 5px;
+      height: 5px;
+      background: rgba(226, 232, 240, 0.7);
+      border-radius: 50%;
+    }
+
+    @keyframes softBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95.5% { transform: scaleY(0.08); }
+    }
+
+    .cheeks {
+      width: 170px;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      opacity: 0.65;
+    }
+
+    .talking .cheeks { opacity: 0.95; }
+
+    .cheek {
+      width: 24px;
+      height: 11px;
+      background: var(--cheek);
+      border-radius: 50%;
+    }
+
+    .mouth-area {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .mouth-svg {
+      width: 72px;
+      height: 44px;
+      overflow: visible;
+    }
+
+    .crescent-path {
+      fill: #8da4be;
+      stroke: #5c7694;
+      stroke-width: 1.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scaleX(0.95) scaleY(0.92);
+    }
+
+    .talking .crescent-path {
+      fill: #b4cce3;
+      will-change: transform;
+      animation: calmLipSync 0.44s infinite ease-in-out;
+    }
+
+    @keyframes calmLipSync {
+      0%, 100% { transform: scaleX(0.94) scaleY(0.9); }
+      50% { transform: scaleX(1.06) scaleY(1.72); }
+    }
+
+    .status {
+      margin-top: 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #1b2636;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 184, 224, 0.08);
+      text-align: center;
+      max-width: 360px;
+    }
+
+    .bubble {
+      margin: 0.8rem 0;
+      padding: 12px 18px;
+      background: #1b2636;
+      border-radius: 16px;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text);
+      max-width: 360px;
+      text-align: center;
+      border: 1px solid rgba(148, 184, 224, 0.08);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      max-width: 360px;
+      margin-bottom: 0.7rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: #1b2636;
+      color: var(--text);
+      border: 1px solid #2d3e54;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      background: #1b2636;
+      color: var(--text);
+      border: 1px solid #2d3e54;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: #e2e8f0;
+    }
+
+    button.primary {
+      background: #2b4c6f;
+      color: #e2e8f0;
+      border: 1px solid #3c6591;
+      font-weight: 600;
+    }
+
+    button.mic-icon-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1b2636;
+      border: 1px solid #2d3e54;
+      color: var(--text);
+    }
+
+    button.mic-icon-btn.mic-active {
+      background: #285245;
+      border-color: #3f826d;
+      color: #e6f7f1;
+    }
+
+    button.mic-icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="face-card" id="face">
+    <div class="brows">
+      <div class="brow"></div>
+      <div class="brow"></div>
+    </div>
+
+    <div class="eyes">
+      <div class="eye"><div class="pupil"></div></div>
+      <div class="eye"><div class="pupil"></div></div>
+    </div>
+
+    <div class="cheeks">
+      <div class="cheek"></div>
+      <div class="cheek"></div>
+    </div>
+
+    <div class="mouth-area">
+      <svg class="mouth-svg" viewBox="0 0 72 44">
+        <path class="crescent-path" d="M 10 14 Q 36 34 62 14 Q 36 23 10 14 Z" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="status" id="status">মাইক অফ — মাইক আইকন বা "কথা শুরু করুন" চাপো</div>
+  <div class="bubble" id="reply">"হাই, আমি নগেন। তোমার নাম কী?"</div>
+
+  <div class="input-row">
+    <input type="text" id="msgInput" placeholder="ভয়েস কথা এখানে দেখাবে বা লিখে পাঠাও..." />
+    <button id="sendBtn">পাঠান</button>
+  </div>
+
+  <div class="controls-row">
+    <button class="primary" id="startBtn">কথা শুরু করুন</button>
+    <button class="mic-icon-btn" id="micIconBtn" title="মাইক অন / অফ" aria-label="মাইক অন বা অফ">
+      <svg id="micSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+        <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+        <line x1="12" y1="18" x2="12" y2="22"></line>
+        <line x1="8" y1="22" x2="16" y2="22"></line>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    const face = document.getElementById("face");
+    const statusEl = document.getElementById("status");
+    const replyEl = document.getElementById("reply");
+    const msgInput = document.getElementById("msgInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const startBtn = document.getElementById("startBtn");
+    const micIconBtn = document.getElementById("micIconBtn");
+    const micSvg = document.getElementById("micSvg");
+    const pupils = document.querySelectorAll(".pupil");
+
+    const FEMALE_PITCH = 1.18;
+    const CLEAR_RATE = 0.90;
+
+    const ASSISTANT_NAME = "নগেন";
+    const INTRO_CHUNKS = [
+      `হাই, আমি ${ASSISTANT_NAME}।`,
+      "তোমার নাম কী?"
+    ];
+    const INTRO_DISPLAY = INTRO_CHUNKS.join(" ");
+
+    // Flow: ASK_COMPANION_NAME -> ASK_FOOD -> ASK_MORNING_FOOD -> ASK_NIGHT_FOOD -> ASK_MOVIE -> ASK_FAV_TIME -> ASK_FUTURE -> OPEN_FOLLOWUP
+    let stage = "ASK_COMPANION_NAME";
+    let companionName = "বন্ধু";
+
+    let isSpeaking = false;
+    let micEnabledByUser = false;
+    let isRecognizing = false;
+    let femaleVoice = null;
+    let fallbackTimer = null;
+    let autoSendTimer = null;
+    let restartTimer = null;
+    let speakDelayTimer = null;
+    let chunkPauseTimer = null;
+    let voiceWaitTimer = null;
+    let handledThisUtterance = false;
+    let latestTranscript = "";
+    let lastPupilMove = 0;
+    let speechSeq = 0;
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+
+    if (recognition) {
+      recognition.lang = "bn-IN";
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+    }
+
+    function isSecureContextForMic() {
+      return window.isSecureContext || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    }
+
+    function renderMicIcon(isOn) {
+      if (isOn) {
+        micIconBtn.classList.add("mic-active");
+        micSvg.innerHTML = `
+          <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+          <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+          <line x1="12" y1="18" x2="12" y2="22"></line>
+          <line x1="8" y1="22" x2="16" y2="22"></line>
+        `;
+      } else {
+        micIconBtn.classList.remove("mic-active");
+        micSvg.innerHTML = `
+          <line x1="2" y1="2" x2="22" y2="22"></line>
+          <path d="M9 9v4a3 3 0 0 0 5.12 2.12"></path>
+          <path d="M15 9.34V5a3 3 0 0 0-5.94-.6"></path>
+          <path d="M17 16.95A7 7 0 0 1 5 11v-1"></path>
+          <line x1="12" y1="18" x2="12" y2="22"></line>
+        `;
+      }
+    }
+
+    function pickFemaleVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      const femaleHints = /female|woman|girl|priya|tanvi|nita|ananya|isha|aditi|lekha|veena|zira|samantha|ava|aria|clara|maya|noor|swara|heera|kalpana/i;
+      const maleHints = /\bmale\b|\bman\b|\bboy\b|rishi|prabhat|raj|arjun|david|mark|alex|daniel|george|thomas|arvind|hemant|madhur|bashkar|neeraj/i;
+
+      const isBn = (v) => /^bn\b|bn-in|bn-bd/i.test(v.lang) || /bengali|bangla/i.test(v.name);
+      const isIndic = (v) => /hi-in|en-in|as-in|or-in/i.test(v.lang);
+
+      return (
+        voices.find((v) => isBn(v) && femaleHints.test(v.name)) ||
+        voices.find((v) => isIndic(v) && femaleHints.test(v.name)) ||
+        voices.find((v) => !maleHints.test(v.name) && isBn(v)) ||
+        voices.find((v) => !maleHints.test(v.name) && isIndic(v)) ||
+        voices.find((v) => femaleHints.test(v.name)) ||
+        voices.find((v) => isBn(v)) ||
+        voices[0] ||
+        null
+      );
+    }
+
+    function loadFemaleVoice() {
+      femaleVoice = pickFemaleVoice();
+    }
+
+    if ("speechSynthesis" in window) {
+      loadFemaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadFemaleVoice;
+    }
+
+    function movePupils(clientX, clientY) {
+      const now = performance.now();
+      if (now - lastPupilMove < 60) return;
+      lastPupilMove = now;
+
+      pupils.forEach((pupil) => {
+        const rect = pupil.parentElement.getBoundingClientRect();
+        const eyeCenterX = rect.left + rect.width / 2;
+        const eyeCenterY = rect.top + rect.height / 2;
+        const angle = Math.atan2(clientY - eyeCenterY, clientX - eyeCenterX);
+        const distance = Math.min(6, Math.hypot(clientX - eyeCenterX, clientY - eyeCenterY) / 22);
+        const x = (Math.cos(angle) * distance).toFixed(1);
+        const y = (Math.sin(angle) * distance).toFixed(1);
+        pupil.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    }
+
+    window.addEventListener("mousemove", (e) => movePupils(e.clientX, e.clientY), { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) movePupils(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    function clearTimers() {
+      clearTimeout(autoSendTimer);
+      clearTimeout(restartTimer);
+      clearTimeout(fallbackTimer);
+      clearTimeout(speakDelayTimer);
+      clearTimeout(chunkPauseTimer);
+      clearTimeout(voiceWaitTimer);
+      autoSendTimer = null;
+      restartTimer = null;
+      fallbackTimer = null;
+      speakDelayTimer = null;
+      chunkPauseTimer = null;
+      voiceWaitTimer = null;
+    }
+
+    async function probeMicPermission() {
+      if (!isSecureContextForMic()) {
+        if (!isSpeaking) {
+          statusEl.textContent = "file:// এ মাইক আটকায় — localhost বা https:// দিয়ে খোলো";
+        }
+        return false;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return true;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((track) => track.stop());
+        return true;
+      } catch (err) {
+        if (!isSpeaking) {
+          statusEl.textContent = "মাইক অনুমতি না দিলে নিচে লিখে পাঠাতে পারো";
+        }
+        return false;
+      }
+    }
+
+    function triggerRecognitionStart() {
+      if (!recognition || !micEnabledByUser || isSpeaking || isRecognizing) return;
+      handledThisUtterance = false;
+      latestTranscript = "";
+      try {
+        recognition.start();
+      } catch (e) {}
+    }
+
+    function turnMicOn(deferStartUntilAfterSpeech = false) {
+      if (!recognition) {
+        if (!isSpeaking) {
+          statusEl.textContent = "এই ব্রাউজারে স্পিচ মাইক নেই — নিচে লিখে পাঠাও";
+        }
+        return;
+      }
+      micEnabledByUser = true;
+      renderMicIcon(true);
+      clearTimeout(autoSendTimer);
+      clearTimeout(restartTimer);
+      if (!isSpeaking && !deferStartUntilAfterSpeech) {
+        triggerRecognitionStart();
+      }
+    }
+
+    function turnMicOff() {
+      micEnabledByUser = false;
+      speechSeq++;
+      clearTimers();
+      renderMicIcon(false);
+      face.classList.remove("listening");
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (recognition && isRecognizing) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      isSpeaking = false;
+      face.classList.remove("talking");
+      statusEl.textContent = "মাইক অফ — নিচে লিখে পাঠাও বা মাইক আইকন চাপো";
+    }
+
+    function sendVoiceTranscriptNow(transcriptText) {
+      const clean = (transcriptText || "").trim();
+      if (!clean || handledThisUtterance || isSpeaking) return;
+      handledThisUtterance = true;
+      clearTimeout(autoSendTimer);
+      clearTimeout(restartTimer);
+      latestTranscript = "";
+      msgInput.value = "";
+      face.classList.remove("listening");
+      if (recognition && isRecognizing) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      handleUserInput(clean);
+    }
+
+    function scheduleAutoSend(transcriptText) {
+      const clean = (transcriptText || "").trim();
+      if (!clean || handledThisUtterance || isSpeaking) return;
+      latestTranscript = clean;
+      msgInput.value = clean;
+      clearTimeout(autoSendTimer);
+      autoSendTimer = setTimeout(() => {
+        sendVoiceTranscriptNow(latestTranscript);
+      }, 550);
+    }
+
+    function finishSpeakingState() {
+      clearTimeout(fallbackTimer);
+      clearTimeout(chunkPauseTimer);
+      clearTimeout(voiceWaitTimer);
+      fallbackTimer = null;
+      chunkPauseTimer = null;
+      voiceWaitTimer = null;
+      isSpeaking = false;
+      face.classList.remove("talking");
+      if (micEnabledByUser) {
+        statusEl.textContent = "মাইক অন — বলো, সাথে সাথে অটো সেন্ড হবে";
+        restartTimer = setTimeout(triggerRecognitionStart, 220);
+      } else {
+        statusEl.textContent = "মাইক অফ — নিচে লিখে পাঠাও বা মাইক আইকন চাপো";
+      }
+    }
+
+    function splitIntoClearParts(text) {
+      const cleaned = text.replace(/\s+/g, " ").trim();
+      if (!cleaned) return [];
+      const parts = cleaned
+        .split(/(?<=[।.?!…])\s*|,+\s*/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      return parts.length ? parts : [cleaned];
+    }
+
+    function speakSinglePart(partText, seq, onDone) {
+      if (seq !== speechSeq || !isSpeaking) return;
+      if (!("speechSynthesis" in window)) {
+        onDone();
+        return;
+      }
+
+      try {
+        loadFemaleVoice();
+        const msg = new SpeechSynthesisUtterance(partText);
+        if (femaleVoice) {
+          msg.voice = femaleVoice;
+          msg.lang = femaleVoice.lang || "bn-IN";
+        } else {
+          msg.lang = "bn-IN";
+        }
+        msg.pitch = FEMALE_PITCH;
+        msg.rate = CLEAR_RATE;
+        msg.volume = 1.0;
+
+        let settled = false;
+        const doneOnce = () => {
+          if (settled || seq !== speechSeq) return;
+          settled = true;
+          onDone();
+        };
+
+        msg.onend = doneOnce;
+        msg.onerror = doneOnce;
+
+        window.speechSynthesis.speak(msg);
+      } catch (e) {
+        onDone();
+      }
+    }
+
+    function speakPartsSequence(displayText, parts) {
+      replyEl.textContent = `"${displayText}"`;
+      clearTimers();
+      const currentSeq = ++speechSeq;
+
+      if (recognition && isRecognizing) {
+        try { recognition.stop(); } catch (e) {}
+      }
+
+      isSpeaking = true;
+      face.classList.remove("listening");
+      face.classList.add("talking");
+      statusEl.textContent = "ও কথা বলছে...";
+
+      const totalBudgetMs = Math.max(3400, displayText.length * 115 + 900);
+      fallbackTimer = setTimeout(() => {
+        if (currentSeq === speechSeq && isSpeaking) {
+          finishSpeakingState();
+        }
+      }, totalBudgetMs);
+
+      if (!("speechSynthesis" in window)) return;
+
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+
+      const startQueue = () => {
+        if (currentSeq !== speechSeq || !isSpeaking) return;
+        const playIndex = (idx) => {
+          if (currentSeq !== speechSeq || !isSpeaking) return;
+          if (idx >= parts.length) {
+            finishSpeakingState();
+            return;
+          }
+          speakSinglePart(parts[idx], currentSeq, () => {
+            if (currentSeq !== speechSeq) return;
+            chunkPauseTimer = setTimeout(() => playIndex(idx + 1), 160);
+          });
+        };
+        playIndex(0);
+      };
+
+      loadFemaleVoice();
+      if (!femaleVoice && (window.speechSynthesis.getVoices() || []).length === 0) {
+        let started = false;
+        const kickOnce = () => {
+          if (started || currentSeq !== speechSeq || !isSpeaking) return;
+          started = true;
+          clearTimeout(voiceWaitTimer);
+          loadFemaleVoice();
+          startQueue();
+        };
+        const prevHandler = window.speechSynthesis.onvoiceschanged;
+        window.speechSynthesis.onvoiceschanged = () => {
+          if (typeof prevHandler === "function") prevHandler();
+          kickOnce();
+        };
+        voiceWaitTimer = setTimeout(kickOnce, 220);
+      } else {
+        speakDelayTimer = setTimeout(startQueue, 50);
+      }
+    }
+
+    function speakBengali(text) {
+      speakPartsSequence(text, splitIntoClearParts(text));
+    }
+
+    function extractName(input) {
+      const cleaned = input
+        .replace(/আমার নাম|আমি|নাম হলো|নাম|মাই নেম ইজ|আই অ্যাম/gi, "")
+        .trim();
+      const words = cleaned.split(/\s+/).filter(Boolean);
+      return words.length ? words[0] : "বন্ধু";
+    }
+
+    function handleUserInput(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+
+      if (stage === "ASK_COMPANION_NAME") {
+        companionName = extractName(text);
+        stage = "ASK_FOOD";
+        speakBengali(`ওহ, ${companionName}! দারুণ নাম। তোমার কী খেতে ভালো লাগে?`);
+        return;
+      }
+
+      if (stage === "ASK_FOOD") {
+        stage = "ASK_MORNING_FOOD";
+        speakBengali(`বেশ, "${text}"। আচ্ছা ${companionName}, সকালবেলা কী খেয়েছিলে?`);
+        return;
+      }
+
+      if (stage === "ASK_MORNING_FOOD") {
+        stage = "ASK_NIGHT_FOOD";
+        speakBengali(`আচ্ছা, "${text}"। আর রাতের খাবারে কী খাওয়ার কথা ভাবছ?`);
+        return;
+      }
+
+      if (stage === "ASK_NIGHT_FOOD") {
+        stage = "ASK_MOVIE";
+        speakBengali(`বুঝলাম, "${text}"। আচ্ছা ${companionName}, কোন মুভিটা তোমার ভালো লাগে?`);
+        return;
+      }
+
+      if (stage === "ASK_MOVIE") {
+        stage = "ASK_FAV_TIME";
+        speakBengali(`বেশ, "${text}"। তোমার কোন সময়টা পছন্দ?`);
+        return;
+      }
+
+      if (stage === "ASK_FAV_TIME") {
+        stage = "ASK_FUTURE";
+        speakBengali(`বুঝলাম, "${text}"। আচ্ছা ${companionName}, ভবিষ্যতে কী হতে চাও?`);
+        return;
+      }
+
+      if (stage === "ASK_FUTURE") {
+        stage = "OPEN_FOLLOWUP";
+        speakBengali(`খুব ভালো, ${companionName}। আর কিছু বলার থাকলে বলো।`);
+        return;
+      }
+
+      if (/সময়|টাইম|কয়টা বাজে/i.test(text)) {
+        const now = new Date().toLocaleTimeString("bn-IN", { hour: "2-digit", minute: "2-digit" });
+        speakBengali(`এখন ${now} বাজে ${companionName}। আর কিছু বলার থাকলে বলো।`);
+      } else {
+        speakBengali(`ঠিক আছে ${companionName}, আমি শুনছি। আর কিছু বলার থাকলে বলো।`);
+      }
+    }
+
+    if (recognition) {
+      recognition.onstart = () => {
+        isRecognizing = true;
+        if (!isSpeaking && micEnabledByUser) {
+          face.classList.add("listening");
+          statusEl.textContent = "মাইক অন — বলো, কথা শেষ হলে অটো সেন্ড হবে";
+        }
+      };
+
+      recognition.onresult = (event) => {
+        if (isSpeaking || handledThisUtterance || !micEnabledByUser) return;
+        const lastResult = event.results[event.results.length - 1];
+        const transcript = lastResult[0].transcript.trim();
+        if (!transcript) return;
+
+        msgInput.value = transcript;
+        latestTranscript = transcript;
+
+        if (lastResult.isFinal) {
+          sendVoiceTranscriptNow(transcript);
+        } else {
+          statusEl.textContent = `শুনছি: "${transcript}"`;
+          scheduleAutoSend(transcript);
+        }
+      };
+
+      recognition.onerror = (event) => {
+        isRecognizing = false;
+        clearTimeout(autoSendTimer);
+        face.classList.remove("listening");
+        if (!micEnabledByUser || isSpeaking) return;
+
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          micEnabledByUser = false;
+          renderMicIcon(false);
+          statusEl.textContent = "মাইক অনুমতি ব্লক — ব্রাউজার/localhost থেকে Allow করো";
+        } else if (event.error === "audio-capture") {
+          micEnabledByUser = false;
+          renderMicIcon(false);
+          statusEl.textContent = "ডিভাইসে মাইক পাওয়া যাচ্ছে না — নিচে লিখে পাঠাও";
+        } else if (event.error === "no-speech") {
+          statusEl.textContent = "মাইক অন — কথা বলো বা নিচে লেখো";
+        } else {
+          statusEl.textContent = `ভয়েস এরর (${event.error}) — নিচে লিখে পাঠাও`;
+        }
+      };
+
+      recognition.onend = () => {
+        isRecognizing = false;
+        face.classList.remove("listening");
+
+        if (!handledThisUtterance && latestTranscript && !isSpeaking) {
+          sendVoiceTranscriptNow(latestTranscript);
+          return;
+        }
+
+        if (micEnabledByUser && !isSpeaking && !handledThisUtterance) {
+          restartTimer = setTimeout(triggerRecognitionStart, 220);
+        }
+      };
+    }
+
+    startBtn.addEventListener("click", () => {
+      stage = "ASK_COMPANION_NAME";
+      companionName = "বন্ধু";
+      loadFemaleVoice();
+      turnMicOn(true);
+      speakPartsSequence(INTRO_DISPLAY, INTRO_CHUNKS);
+      probeMicPermission();
+    });
+
+    micIconBtn.addEventListener("click", async () => {
+      if (micEnabledByUser) {
+        turnMicOff();
+      } else {
+        await probeMicPermission();
+        turnMicOn();
+      }
+    });
+
+    sendBtn.addEventListener("click", () => {
+      const text = msgInput.value.trim();
+      if (!text) return;
+      msgInput.value = "";
+      handledThisUtterance = true;
+      clearTimeout(autoSendTimer);
+      if (recognition && isRecognizing) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      handleUserInput(text);
+    });
+
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        sendBtn.click();
+      }
+    });
+
+    renderMicIcon(false);
+  </script>
+</body>
+</html>
